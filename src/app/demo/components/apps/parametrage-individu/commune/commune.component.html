@@ -1,0 +1,157 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card px-6 py-6">
+            <p-toast></p-toast>
+            <p-toolbar styleClass="mb-4">
+                <ng-template pTemplate="left">
+                    <div class="my-2">
+                        <button pButton pRipple label="Ajouter commune" (click)="openNew()" icon="pi pi-plus" class="p-button-success mr-2"></button>
+                    </div>
+                </ng-template>
+
+                <ng-template pTemplate="right">
+                    <!--p-fileUpload mode="basic" accept="image/*" [maxFileSize]="1000000" label="Import" chooseLabel="Import" class="mr-2 inline-block"></p-fileUpload>
+                    <button pButton pRipple label="Export" icon="pi pi-upload" class="p-button-help" (click)="dt.exportCSV()"></button-->
+                </ng-template>
+            </p-toolbar>
+
+            <p-table #dt [value]="communes" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['code','libelle']" [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Affichage de {first} à {last} des {totalRecords} entrées  "  selectionMode="multiple" [rowHover]="true" dataKey="id">
+                <ng-template pTemplate="caption">
+                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                        <h5 class="m-0">Liste des communes</h5>
+                        <span class="block mt-2 md:mt-0 p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                        </span>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <!--th style="width: 3rem">
+                            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                        </th-->
+                        <th pSortableColumn="code" style="width:35%">Code <p-sortIcon field="code"></p-sortIcon></th>
+                        <th pSortableColumn="name" style="width:40%">Libelle <p-sortIcon field="libelle"></p-sortIcon></th>
+                        <!--th pSortableColumn="name" style="width:25%">Province <p-sortIcon field="libelle"></p-sortIcon></th-->
+
+                        <!--th >Commune </th-->
+                        <th style="width: 100px;">Actions</th>
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-commune>
+                    <tr>
+                        <!--td>
+                            <p-tableCheckbox [value]="product"></p-tableCheckbox>
+                        </td-->
+                        <td style="width:14%; min-width:10rem;">
+                            {{commune.code}}
+                        </td>
+                        <td style="width:14%; min-width:10rem;">
+                           
+                            {{commune.libelle}}
+                        </td>
+                        <!--td style="width:14%; min-width:10rem;">
+                            
+                           
+                            {{commune.libelle }} 
+                        </td-->
+                        <!--td style="width:14%; min-width:10rem;">
+                            {{province.commune}}
+
+                        </td-->
+                        
+                        <td>
+                            <div class="flex">
+
+                                <!--button pButton pRipple icon="pi pi-eye" (click)="detailsCommune(commune)"  class="mr-2 p-button-rounded"></button-->
+
+                                <button pButton pRipple icon="pi pi-pencil" (click)="editCommune(commune)" class="p-button-rounded p-button-success mr-2"></button>                           
+                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger" (click)="deleteCommune(commune)" ></button>
+
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+
+      
+    </div>
+</div>
+
+<p-dialog [(visible)]="openDialog" [style]="{width: '450px'}" header="Ajout commune" [modal]="true" class="p-fluid">
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="name">Code</label>
+            <input type="text" pInputText id="name" [(ngModel)]="commune.code"  required autofocus [ngClass]="{'ng-invalid ng-dirty' : submitted && !commune.code}"/>
+            <small class="ng-dirty ng-invalid" *ngIf="submitted && !commune.code">Le code est requis.</small>
+        </div>
+        <div class="field">
+            <label for="name">Libellé</label>
+            <input type="text" pInputText id="name" [(ngModel)]="commune.libelle"  required autofocus [ngClass]="{'ng-invalid ng-dirty' : submitted && !commune.libelle}"/>
+            <small class="ng-dirty ng-invalid" *ngIf="submitted && !commune.libelle">Le libellé est requis.</small>
+        </div>
+        <div class="field">
+            <label for="status">Province</label>
+            <p-dropdown  inputId="province" [(ngModel)]="commune.provinceId" [options]="provinces" appendTo="body" placeholder="Select" optionLabel="libelle" optionValue="id" >
+            </p-dropdown>
+        </div>
+    </ng-template>
+
+      
+    <ng-template pTemplate="footer">
+        <p-button
+        label="Enrégistrer"
+        [outlined]="true"
+        severity="success"
+        class="mx-5"
+        (onClick)="saveCommune()"
+        
+      />
+    <p-button
+        label="Annuler"
+        [outlined]="true"
+        severity="danger"
+        (onClick)="fermerModal()"
+        
+         />
+       </ng-template>
+</p-dialog>
+
+<p-dialog [(visible)]="deleteProductDialog" header="Confirm" [modal]="true" [style]="{width:'450px'}">
+    <div class="flex align-items-center justify-content-center">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span *ngIf="commune">Vous êtes sur de vouloir supprimer <b>{{commune.libelle}}</b>?</span>
+    </div>
+    <ng-template pTemplate="footer">
+        <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Non" (click)="deleteProductDialog = false"></button>
+        <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Oui" (click)="confirmDelete()"></button>
+    </ng-template>
+</p-dialog>
+<!--p-dialog 
+header="Details commune" 
+[modal]="true"
+[(visible)]="detailsDialog" 
+[position]="'right'" 
+[style]="{ width: '750px' }">
+
+<p-splitter 
+    [style]="{ height: '300px' }" 
+    styleClass="mb-5" 
+    layout="vertical">
+        <ng-template pTemplate>
+            <div class="col flex align-items-center justify-content-center">
+                <div class="titleWrap">
+                    <label for=""  class="propertyTitle" style="margin-top: 10px;">Code: <span>{{commune.code}}</span></label>
+                    <label for=""  class="propertyTitle" style="margin-top: 10px;">Libellé: <span>{{commune.libelle}}</span></label>
+                    <label for=""  class="propertyTitle" style="margin-top: 10px;">Province: <span>{{commune.libelle}}</span></label>
+
+                </div>
+                
+
+            </div>
+        </ng-template>
+       
+</p-splitter>
+</p-dialog-->

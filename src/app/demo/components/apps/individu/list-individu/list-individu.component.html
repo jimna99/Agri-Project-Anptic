@@ -1,0 +1,397 @@
+<div *ngIf="loading" style="position:absolute;z-index:100;width:100%;height:100%;background-color:black;opacity: 0.7;left:0%;top:0%">
+    <div style="position:absolute;z-index:100;top:40%;left:45%;background-color:black;opacity: 0.7;">
+     <p-progressSpinner></p-progressSpinner>
+    </div>
+   </div>
+<div class="grid">
+    <div class="col-12">
+        <div class="card px-6 py-6">
+            <p-toast></p-toast>
+            <!--p-toolbar styleClass="mb-4">
+                <ng-template pTemplate="left">
+                    <div class="my-2">
+                        <button pButton pRipple label="Ajouter un individu" (click)="editIndividu()" icon="pi pi-plus" class="p-button-success mr-2"></button>
+                    </div>
+                </ng-template>
+
+                <ng-template pTemplate="right">
+                    <p-fileUpload mode="basic" accept="image/*" [maxFileSize]="1000000" label="Import" chooseLabel="Import" class="mr-2 inline-block"></p-fileUpload>
+                    <button pButton pRipple label="Export" icon="pi pi-upload" class="p-button-help" (click)="dt.exportCSV()"></button>
+                </ng-template>
+            </p-toolbar-->
+
+            <p-table #dt [value]="individus" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['nom']" [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Affichage de {first} à {last} des {totalRecords} entrées  "  selectionMode="multiple" [rowHover]="true" dataKey="id">
+                <ng-template pTemplate="caption">
+                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                        <h5 class="m-0">Liste individus</h5>
+                        <span class="block mt-2 md:mt-0 p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                        </span>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <!--th style="width: 3rem">
+                            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                        </th-->
+                        <th pSortableColumn="name" style="width:70%">Nom </th>
+                        <th pSortableColumn="name" style="width:70%">Prenom </th>
+                        <th pSortableColumn="name" style="width:70%">Date naissance</th>
+                        <th pSortableColumn="name" style="width:70%">Genre </th>
+                        <th pSortableColumn="name" style="width:70%">Telephone </th>
+                        <!--th pSortableColumn="name" style="width:70%">Menage </th-->
+
+                        <!--th >Commune </th-->
+                        <th style="width: 100px;">Actions</th>
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-individu>
+                    <tr>
+                        <!--td>
+                            <p-tableCheckbox [value]="product"></p-tableCheckbox>
+                        </td-->
+                        <td style="width:14%; min-width:10rem;">
+                            {{individu.nom}}
+                        </td>
+                        <td style="width:14%; min-width:10rem;">
+                            {{individu.prenom}}
+                        </td>
+                        <td style="width:14%; min-width:10rem;">
+                            {{individu.dateNaissance}}
+                        </td>
+                        <td style="width:14%; min-width:10rem;">
+                            {{individu.sexe === 'M' ? 'Masculin' : (individu.sexe === 'F' ? 'Féminin' : '')}}
+                        </td>
+                        <td style="width:14%; min-width:10rem;">
+                            {{individu.telephone}}
+                        </td>
+                        <!--td style="width:14%; min-width:10rem;">
+                            <span *ngIf="getMenage(1) | async as menage">
+                                {{ menage.nomLocalite }} 
+                              </span>                        </td-->
+                       
+                        <!--td style="width:14%; min-width:10rem;">
+                            {{province.commune}}
+
+                        </td-->
+                        
+                        <td>
+                            <div class="flex">
+
+                                <button pButton pRipple icon="pi pi-eye" (click)="detailsIndividu(individu)"  class="mr-2 p-button-rounded"></button>
+
+                                <button pButton pRipple icon="pi pi-pencil" (click)="editIndividu(individu)"  class="p-button-rounded p-button-success mr-2"></button>                           
+                                <button pButton pRipple icon="pi pi-trash" (click)="deleteIndividu(individu)" class="p-button-rounded p-button-danger" ></button>
+
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+
+      
+    </div>
+</div>
+
+<p-dialog [(visible)]="openDialog" [style]="{width: '700px'}" header="Modifier individu" [modal]="true" class="p-fluid">
+    <ng-template pTemplate="content">
+        <div class="grid justify-content-center">
+            <div class="col-12 lg:col-10 p-4" style="border-radius: 10px;">
+                <div class="grid formgrid p-fluid">
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="nom" class="font-medium text-900">Nom</label>
+                        <input id="nom" type="text" pInputText [(ngModel)]="individu.nom">
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="prenom" class="font-medium text-900">Prénom</label>
+                        <input id="prenom" type="text" pInputText [(ngModel)]="individu.prenom">
+                    </div>
+                   
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="dateNaissance" class="font-medium text-900">Date naissance</label>
+                        <input id="dateNaissance" type="date" pInputText [(ngModel)]="individu.dateNaissance">
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="sexe" class="font-medium text-900">Genre</label>
+                        <p-dropdown inputId="genre" [options]="genre" [(ngModel)]="individu.sexe" optionLabel="name"  optionValue="name" [filter]="true" filterBy="name" [showClear]="true" placeholder="Selectionner le genre">
+                            <ng-template let-genre pTemplate="item">
+                                <div class="flex align-items-center">
+                                    <div>{{genre.name}}</div>
+                                </div>
+                            </ng-template>
+                        </p-dropdown>
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="categoriePersonneId" class="font-medium text-900">Catégorie</label>
+                        <p-dropdown inputId="categoriePersonneId" [options]="catpdis" [(ngModel)]="individu.categoriePersonneId" optionLabel="libelle" optionValue="id" [filter]="true" filterBy="name" [showClear]="true" placeholder="Selectionner la catégorie">
+                            <ng-template let-catpdi pTemplate="item">
+                                <div class="flex align-items-center">
+                                    <div>{{catpdi.libelle}}</div>
+                                </div>
+                            </ng-template>
+                        </p-dropdown>  
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="menageId" class="font-medium text-900">Ménage</label>
+                        <p-dropdown inputId="menageId" [options]="menages" [(ngModel)]="individu.menageId" optionLabel="nomLocalite" optionValue="id" [filter]="true" filterBy="name" [showClear]="true" placeholder="Selectionner le menage">
+                            <ng-template let-menage pTemplate="item">
+                                <div class="flex align-items-center">
+                                    <div>{{menage.nomLocalite}}</div>
+                                </div>
+                            </ng-template>
+                        </p-dropdown>  
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="profession" class="font-medium text-900">Profession</label>
+                        <input id="profession" type="text" pInputText [(ngModel)]="individu.profession">
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="metier" class="font-medium text-900">Métier</label>
+                        <input id="metier" type="text" pInputText [(ngModel)]="individu.metier">
+                    </div>
+                   
+                   
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="telephone" class="font-medium text-900">Telephone</label>
+                        <input id="telephone" type="text" pInputText [(ngModel)]="individu.telephone">
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="nationaliteId" class="font-medium text-900">Nationalité</label>
+                        <p-dropdown inputId="nationaliteId" [options]="nationalites" [(ngModel)]="individu.nationaliteId" optionLabel="libelle" optionValue="id" [filter]="true" filterBy="name" [showClear]="true" placeholder="Selectionner la nationalité">
+                            <ng-template let-nationalite pTemplate="item">
+                                <div class="flex align-items-center">
+                                    <div>{{nationalite.libelle}}</div>
+                                </div>
+                            </ng-template>
+                        </p-dropdown>  
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="statutMatrimonialId" class="font-medium text-900">Statut matrimonial</label>
+                        <p-dropdown inputId="statutMatrimonialId" [(ngModel)]="individu.statutMatrimonialId" [options]="matris" optionLabel="libelle" optionValue="id" [filter]="true" filterBy="name" [showClear]="true" placeholder="Selectionner le statut matrimonial">
+                            <ng-template let-matris pTemplate="item">
+                                <div class="flex align-items-center">
+                                    <div>{{matris.libelle}}</div>
+                                </div>
+                            </ng-template>
+                        </p-dropdown>                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="niveauInstructionId" class="font-medium text-900">Niveau instruction</label>
+                        <p-dropdown inputId="niveauInstructionId" [options]="niveaux"  [(ngModel)]="individu.niveauInstructionId" optionLabel="libelle" optionValue="id" [filter]="true" filterBy="name" [showClear]="true" placeholder="Selectionner le niveau d'instruction">
+                            <ng-template let-niveau pTemplate="item">
+                                <div class="flex align-items-center">
+                                    <div>{{niveau.libelle}}</div>
+                                </div>
+                            </ng-template>
+                        </p-dropdown>      
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="niveauScolaireId" class="font-medium text-900">Niveau scolaire</label>
+                        <p-dropdown inputId="niveauScolaireId" [options]="niveauxScolaire"  [(ngModel)]="individu.niveauScolaireId" optionLabel="libelle" optionValue="id" [filter]="true" filterBy="name" [showClear]="true" placeholder="Selectionner le niveau scolaire">
+                            <ng-template let-niveauScolaire pTemplate="item">
+                                <div class="flex align-items-center">
+                                    <div>{{niveauScolaire.libelle}}</div>
+                                </div>
+                            </ng-template>
+                        </p-dropdown>
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="classeFrequenteId" class="font-medium text-900">Classe fréquentée</label>
+                        <p-dropdown inputId="classeFrequenteId" [options]="classeFrequentes"  [(ngModel)]="individu.classeFrequenteId" optionLabel="libelle" optionValue="id" [filter]="true" filterBy="name" [showClear]="true" placeholder="Selectionner la classe fréquentée">
+                            <ng-template let-classeFrequentes pTemplate="item">
+                                <div class="flex align-items-center">
+                                    <div>{{classeFrequentes.libelle}}</div>
+                                </div>
+                            </ng-template>
+                        </p-dropdown>                   
+                     </div>
+                    <div class="field mb-4 col-12 ">
+                        <p-divider align="center">
+                            <div class="inline-flex align-items-center" style="color:#060;">
+                                <!--i class="pi pi-info-circle user"></i-->
+                                <b>Informations parent</b>
+                            </div>
+                        </p-divider>
+                    </div>
+                  
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="nomPere" class="font-medium text-900">Nom du père</label>
+                        <input id="nomPere" type="text" pInputText [(ngModel)]="individu.nomPere">
+                    </div><div class="field mb-4 col-12 md:col-6">
+                        <label for="prenomPere" class="font-medium text-900">Prenom du père</label>
+                        <input id="prenomPere" type="text" pInputText [(ngModel)]="individu.prenomPere">
+                    </div><div class="field mb-4 col-12 md:col-6">
+                        <label for="nomMere" class="font-medium text-900">Nom de la mère</label>
+                        <input id="nomMere" type="text" pInputText [(ngModel)]="individu.nomMere">
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="prenomMere" class="font-medium text-900">Prenom de la mère</label>
+                        <input id="prenomMere" type="text" pInputText [(ngModel)]="individu.prenomMere" >
+                    </div>
+                    <div class="field mb-4 col-12 ">
+                        <p-divider align="center">
+                            <div class="inline-flex align-items-center" style="color:#060;">
+                                <!--i class="pi pi-info-circle user"></i-->
+                                <b>Informations Menage</b>
+                            </div>
+                        </p-divider>
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="lienParenteId" class="font-medium text-900">Lien parenté</label>
+                        <p-dropdown inputId="lienParenteId" [options]="liens" [(ngModel)]="individu.lienParenteId" optionLabel="libelle" optionValue="id" [filter]="true" filterBy="name" [showClear]="true" placeholder="Selectionner le lien de parenté">
+                            <ng-template let-lien pTemplate="item">
+                                <div class="flex align-items-center">
+                                    <div>{{lien.libelle}}</div>
+                                </div>
+                            </ng-template>
+                        </p-dropdown> 
+                   </div> 
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="communeId" class="font-medium text-900">Commune</label>
+                        <p-dropdown inputId="communeId" [options]="communes" [(ngModel)]="individu.communeId" optionLabel="libelle" optionValue="id" [filter]="true" filterBy="name" [showClear]="true" placeholder="Selectionner le lien de parenté">
+                            <ng-template let-commune pTemplate="item">
+                                <div class="flex align-items-center">
+                                    <div>{{commune.libelle}}</div>
+                                </div>
+                            </ng-template>
+                        </p-dropdown> 
+                   </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="revenuMensuel" class="font-medium text-900">Votre revenu</label>
+                        <input id="revenuMensuel" type="text" pInputText [(ngModel)]="individu.revenuMensuel">
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="chefMenage" class="font-medium text-900">Etes-vous chef de menage?</label>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex align-items-center">
+                                <p-radioButton 
+                                    [(ngModel)]="individu.chefMenage"
+                                    name="chefMenage" 
+                                    [value]="true" 
+                                    inputId="chefMenageOui" />
+                                <label for="chefMenageOui" class="ml-2">
+                                    Oui
+                                </label>
+                            </div>
+                        
+                            <div class="flex align-items-center">
+                                <p-radioButton 
+                                    [(ngModel)]="individu.chefMenage"
+                                    name="chefMenage" 
+                                    [value]="false" 
+                                    inputId="chefMenageNon" />
+                                <label for="chefMenageNon" class="ml-2">
+                                    Non
+                                </label>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="membre" class="font-medium text-900">Etes-vous un membre?</label>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex align-items-center">
+                                <p-radioButton 
+                                    [(ngModel)]="individu.membre"
+                                    name="membre" 
+                                    [value]="true" 
+                                    inputId="membreOui" />
+                                <label for="membreOui" class="ml-2">
+                                    Oui
+                                </label>
+                            </div>
+                        
+                            <div class="flex align-items-center">
+                                <p-radioButton 
+                                    [(ngModel)]="individu.membre"
+                                    name="membre" 
+                                    [value]="false" 
+                                    inputId="membreNon" />
+                                <label for="membreNon" class="ml-2">
+                                    Non
+                                </label>
+                            </div>
+                        </div>
+                        
+                        
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="poFocal" class="font-medium text-900">Etes-vous un point focal?</label>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex align-items-center">
+                                <p-radioButton 
+                                    name="poFocal" 
+                                    [value]="true" 
+                                    [(ngModel)]="individu.poFocal"
+                                    inputId="poFocalOui" />
+                                <label for="poFocalOui" class="ml-2">
+                                    Oui
+                                </label>
+                            </div>
+                        
+                            <div class="flex align-items-center">
+                                <p-radioButton 
+                                    name="poFocal" 
+                                    [value]="false" 
+                                    [(ngModel)]="individu.poFocal"
+                                    inputId="poFocalNon" />
+                                <label for="poFocalNon" class="ml-2">
+                                    Non
+                                </label>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <div class="field mb-4 col-12 ">
+                        <p-divider align="center">
+                            <div class="inline-flex align-items-center" style="color:#060;">
+                                <!--i class="pi pi-info-circle user"></i-->
+                                <b>Autres</b>
+                            </div>
+                        </p-divider>
+                    </div>
+                    <div class="field mb-4 col-12 md:col-6">
+                        <label for="vulnerabiliteIds" class="font-medium text-900">Vulnérabilités</label>
+                        <p-multiSelect 
+                             appendTo="body"
+                            [options]="vulnerabilites" 
+                            optionLabel="libelle" 
+                            optionValue="id"
+                            [(ngModel)]="individu.vulnerabiliteIds"
+                            placeholder="Selectionner les vulnérabilités" />
+                    </div> 
+                   <div class="field mb-4 col-12 md:col-6">
+                        <label for="typeDocumentIds" class="font-medium text-900">Types documents</label>
+                        <p-multiSelect 
+                            appendTo="body"
+                            [options]="typedocuments" 
+                            optionLabel="libelle" 
+                            optionValue="id"
+                            [(ngModel)]="individu.typeDocumentIds"
+                            placeholder="Selectionner les types de documents" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="Annuler" (click)="fermerModal()" icon="pi pi-times" class="p-button-text" ></button>
+        <button pButton pRipple label="Enregistrer" (click)="saveIndividu()" icon="pi pi-check" class="p-button-text" ></button>
+    </ng-template>
+</p-dialog>
+
+
+<p-dialog [(visible)]="deleteProductDialog" header="Confirm" [modal]="true" [style]="{width:'450px'}">
+    <div class="flex align-items-center justify-content-center">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span *ngIf="individu">Vous êtes sur de vouloir supprimer <b>{{individu.nom}} {{individu.prenom}}</b>?</span>
+    </div>
+    <ng-template pTemplate="footer">
+        <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Non" (click)="deleteProductDialog = false"></button>
+        <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Oui" (click)="confirmDelete()" ></button>
+    </ng-template>
+</p-dialog>

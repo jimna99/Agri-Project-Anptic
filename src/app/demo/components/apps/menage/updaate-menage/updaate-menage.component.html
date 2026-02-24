@@ -1,0 +1,753 @@
+<h2 class="custom-title" style="text-align: center;">Page de modification du ménage {{ detailData.id }}</h2><br>
+
+<div class="grid" style="padding-right: 15px;padding-left: 15px;">
+
+    <p-toast></p-toast>
+
+
+
+	
+    
+        
+	
+	<div class="col-12">
+		<div class="card">
+			<h4 class="card-title">-- Informations générales --</h4>
+			<div class="p-fluid p-formgrid grid">
+				<div class="field col-12 md:col-3">
+					<label htmlFor="firstname2">Nom de la localité</label>
+					<input pInputText id="firstname2" [(ngModel)]="detailData.nomLocalite" type="text" />
+				</div>
+				<div class="field col-12 md:col-3">
+                    <label for="commune">Commune</label>
+                    <p-dropdown 
+                        [options]="communes" 
+                        [(ngModel)]="detailData.communeId" 
+                        optionValue="id"
+                        optionLabel="libelle" 
+                        >
+                    </p-dropdown>
+                </div>
+				<div class="field col-12 md:col-3">
+					<label htmlFor="address">Relation avec l'hôte</label>
+					<input pInputTextarea id="address" [(ngModel)]="detailData.relationAvecHote" rows="4" />
+				</div>
+				<div class="field col-12 md:col-3">
+					<label htmlFor="city">Nombre d'enfants scolarisés</label>
+					<input pInputText id="city" [(ngModel)]="detailData.nbEnfantsScolarises" type="text" />
+				</div>
+				<div class="field col-12 md:col-3">
+					<label htmlFor="state">Nombre d'enfants non scolarisés</label>
+					<input pInputText id="city" [(ngModel)]="detailData.nbEnfantsNonScolarises" type="text" />
+				
+				</div>
+				<div class="field col-12 md:col-3">
+					<label htmlFor="zip">Periode de distribution</label>
+					<input pInputText id="periode"  [(ngModel)]="detailData.periodeDistributionAide" type="text" />
+				</div>
+                <div class="field col-12 md:col-3">
+					<label htmlFor="state">Type de latrine</label>
+					<input pInputText id="periode"  [(ngModel)]="detailData.typeLatrine" type="text" />
+			
+				</div>
+				<div class="field col-12 md:col-3">
+					<label htmlFor="zip">Temps d'acces aux soins de santé</label>
+					<input pInputText id="temps" [(ngModel)]="detailData.tempsAccesSante" type="text" />
+				</div>
+
+                <div class="field col-12 md:col-3">
+					<label htmlFor="zip">Type Habitat</label>
+					<input pInputText id="temps" [(ngModel)]="detailData.typeHabitat" type="text" />
+				</div>
+
+                <div class="field col-12 md:col-3">
+					<label htmlFor="zip">Statut Habitat</label>
+					<input pInputText id="temps" [(ngModel)]="detailData.statutHabitat" type="text" />
+				</div>
+
+                <div class="field col-12 md:col-3">
+					<label htmlFor="zip">Nombre de Repas par jour</label>
+					<input pInputText id="temps" [(ngModel)]="detailData.nbRepas" type="text" />
+				</div>
+
+
+                
+                
+			</div>
+
+            <h5>Repondez par oui ou non</h5><br>
+
+            <div class="grid formgrid">
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Accès aux soins de santé?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.accesSoinsSante" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.accesSoinsSante" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Accès aux soins de santé gratuit?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.accesSoinsSanteGratuit" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.accesSoinsSanteGratuit" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Possedez-vous du bétail?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.possessionBetail" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.possessionBetail" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Possedez-vous des biens productifs?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.possessionBienProductif" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.possessionBienProductif" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br>
+
+
+            <div class="grid formgrid">
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Possedez-vous des latrines?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.presenceLatrine" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.presenceLatrine" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Avez-vous des latrines sécurisées?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.latrineSecurisee" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.latrineSecurisee" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Avez-vous des latrines hygiéniques?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.latrineHygienique" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.latrineHygienique" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Possedez-vous un dispositf d'alerte?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.dispositifAlerte" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.dispositifAlerte" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+            </div><br>
+
+
+
+
+            <div class="grid formgrid">
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Bénéficiez-vous d'aide?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.beneficiaireAide" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.beneficiaireAide" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Centre de santé fonctionnel?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.centreSanteFonctionnel" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.centreSanteFonctionnel" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Avez-vous une ecole fonctionnelle?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.ecoleFonctionnelle" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.ecoleFonctionnelle" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Expulsion forcée?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.expulsionForcee" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.expulsionForcee" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+            </div><br>
+
+
+            <div class="grid formgrid">
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Centre de santé à proximité?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.proximiteCentreSante" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.proximiteCentreSante" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-3">
+                    <div class="field-radiobutton" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <label for="city1" style=" margin-bottom: 10px;">Des risques d'expulsion?</label>
+                        
+                        <div style="display: flex; align-items: center;">
+                            <!-- Bouton Oui -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="true" 
+                                [(ngModel)]="detailData.risqueExpulsion" 
+                                id="city1" 
+                                ></p-radioButton>
+                            <label for="city1" style="margin-left: 5px;">Oui</label>
+                    
+                            <!-- Espace entre les deux boutons -->
+                            <div style="margin: 0 10px;"></div>
+                    
+                            <!-- Bouton Non -->
+                            <p-radioButton 
+                                name="city" 
+                                [value]="false" 
+                                [(ngModel)]="detailData.risqueExpulsion" 
+                                id="city2" 
+                                ></p-radioButton>
+                            <label for="city2" style="margin-left: 5px;">Non</label>
+                        </div>
+                    </div>
+                </div>
+               
+            </div><br>
+        
+            <h4 class="card-title">-- Besoins nécéssaires primaires --</h4>
+
+            <div class="p-fluid p-formgrid grid">
+				
+				<div class="field col-12 md:col-4">
+                    <label for="commune">Contrainte Abri</label>
+                    <p-dropdown 
+                        [options]="dataContraintes" 
+                        [(ngModel)]="detailData.contrainteAbriId" 
+                        optionValue="id"
+                        optionLabel="libelle" 
+                        >
+                    </p-dropdown>
+                </div>
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Moyens Subsistence</label>
+                    <p-dropdown 
+                        [options]="dataMoyenSubsistances" 
+                        [(ngModel)]="detailData.moyenSubsistanceId" 
+                        optionValue="id"
+                        optionLabel="libelle" 
+                        >
+                    </p-dropdown>
+                </div>
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Source en eau</label>
+                    <p-dropdown 
+                        [options]="dataSourceEaux" 
+                        [(ngModel)]="detailData.sourceEauId" 
+                        optionValue="id"
+                        optionLabel="libelle" 
+                        >
+                    </p-dropdown>
+                </div>
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Statut Terre</label>
+                    <p-dropdown 
+                        [options]="dataStatutTerres" 
+                        [(ngModel)]="detailData.statutTerreId" 
+                        optionValue="id"
+                        optionLabel="libelle" 
+                        >
+                    </p-dropdown>
+                </div>
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Type Batiment</label>
+                    <p-dropdown 
+                        [options]="dataTypeBatiments" 
+                        [(ngModel)]="detailData.typeBatimentId" 
+                        optionValue="id"
+                        optionLabel="libelle" 
+                        >
+                    </p-dropdown>
+                </div>
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Type Construction</label>
+                    <p-dropdown 
+                        [options]="dataTypeConstructions" 
+                        [(ngModel)]="detailData.typeConstructionId" 
+                        optionValue="id"
+                        optionLabel="libelle" 
+                        >
+                    </p-dropdown>
+                </div>
+				
+
+                
+                
+			</div>
+
+            <h4 class="card-title">-- Besoins nécéssaires secondaires--</h4>
+
+            <div class="p-fluid p-formgrid grid">
+				
+				<div class="field col-12 md:col-4">
+                    <label for="commune">Besoins Urgents</label>
+                    <p-multiSelect 
+                        [options]="besoins" 
+                        [(ngModel)]="selectedBesoins" 
+                        placeholder="Sélectionner"
+                        optionLabel="libelle" 
+                        class="multiselect-custom" 
+                        display="chip">
+                        <ng-template let-besoin pTemplate="item">
+                            <div class="flex align-items-center">
+                                <span class="ml-2">{{besoin.libelle}}</span>
+                            </div>
+                        </ng-template>
+                    </p-multiSelect>
+                </div>
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Articles</label>
+                    <p-multiSelect 
+                        [options]="articles" 
+                        [(ngModel)]="selectedArticles" 
+                        placeholder="Sélectionner"
+                        optionLabel="libelle" 
+                        class="multiselect-custom" 
+                        display="chip">
+                        <ng-template let-article pTemplate="item">
+                            <div class="flex align-items-center">
+                                <span class="ml-2">{{article.libelle}}</span>
+                            </div>
+                        </ng-template>
+                    </p-multiSelect>
+                </div>
+
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Besoins pour acces école</label>
+                    <p-multiSelect 
+                        [options]="besoinsecoles" 
+                        [(ngModel)]="selectedBesoinsecoles" 
+                        placeholder="Sélectionner"
+                        optionLabel="libelle" 
+                        class="multiselect-custom" 
+                        display="chip">
+                        <ng-template let-ecole pTemplate="item">
+                            <div class="flex align-items-center">
+                                <span class="ml-2">{{ecole.libelle}}</span>
+                            </div>
+                        </ng-template>
+                    </p-multiSelect>
+                </div>
+
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Dificultés Accès Soins</label>
+                    <p-multiSelect 
+                        [options]="difficultesAccesSoin" 
+                        [(ngModel)]="selecteddifficultesAccesSoin" 
+                        placeholder="Sélectionner"
+                        optionLabel="libelle" 
+                        class="multiselect-custom" 
+                        display="chip">
+                        <ng-template let-diffi pTemplate="item">
+                            <div class="flex align-items-center">
+                                <span class="ml-2">{{diffi.libelle}}</span>
+                            </div>
+                        </ng-template>
+                    </p-multiSelect>
+                </div>
+
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Incidents sur enfants</label>
+                    <p-multiSelect 
+                        [options]="incidentsEnfants" 
+                        [(ngModel)]="selectedincidentsEnfants" 
+                        placeholder="Sélectionner"
+                        optionLabel="libelle" 
+                        class="multiselect-custom" 
+                        display="chip">
+                        <ng-template let-inci pTemplate="item">
+                            <div class="flex align-items-center">
+                                <span class="ml-2">{{inci.libelle}}</span>
+                            </div>
+                        </ng-template>
+                    </p-multiSelect>
+                </div>
+
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">raisons non pratique agricole</label>
+                    <p-multiSelect 
+                        [options]="raisonsNonPratiqueAgricole" 
+                        [(ngModel)]="selectedraisonsNonPratiqueAgricole" 
+                        placeholder="Sélectionner"
+                        optionLabel="libelle" 
+                        class="multiselect-custom" 
+                        display="chip">
+                        <ng-template let-agri pTemplate="item">
+                            <div class="flex align-items-center">
+                                <span class="ml-2">{{agri.libelle}}</span>
+                            </div>
+                        </ng-template>
+                    </p-multiSelect>
+                </div>
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Raison non scolarisation</label>
+                    <p-multiSelect 
+                        [options]="raisonsNonScolarisation" 
+                        [(ngModel)]="selectedraisonsNonScolarisation" 
+                        placeholder="Sélectionner"
+                        optionLabel="libelle" 
+                        class="multiselect-custom" 
+                        display="chip">
+                        <ng-template let-scol pTemplate="item">
+                            <div class="flex align-items-center">
+                                <span class="ml-2">{{scol.libelle}}</span>
+                            </div>
+                        </ng-template>
+                    </p-multiSelect>
+                </div>
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Raisons Tension</label>
+                    <p-multiSelect 
+                        [options]="raisonsTensions" 
+                        [(ngModel)]="selectedraisonsTensions" 
+                        placeholder="Sélectionner"
+                        optionLabel="libelle" 
+                        class="multiselect-custom" 
+                        display="chip">
+                        <ng-template let-raison pTemplate="item">
+                            <div class="flex align-items-center">
+                                <span class="ml-2">{{raison.libelle}}</span>
+                            </div>
+                        </ng-template>
+                    </p-multiSelect>
+                </div>
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Type abris</label>
+                    <p-multiSelect 
+                        [options]="typesAbri" 
+                        [(ngModel)]="selectedtypesAbri" 
+                        placeholder="Sélectionner"
+                        optionLabel="libelle" 
+                        class="multiselect-custom" 
+                        display="chip">
+                        <ng-template let-abri pTemplate="item">
+                            <div class="flex align-items-center">
+                                <span class="ml-2">{{abri.libelle}}</span>
+                            </div>
+                        </ng-template>
+                    </p-multiSelect>
+                </div>
+
+
+
+                <div class="field col-12 md:col-4">
+                    <label for="commune">Source de  revenus</label>
+                    <p-multiSelect 
+                        [options]="sourceRevenus" 
+                        [(ngModel)]="selectedtsourceRevenu" 
+                        placeholder="Sélectionner"
+                        optionLabel="libelle" 
+                        class="multiselect-custom" 
+                        display="chip">
+                        <ng-template let-revenu pTemplate="item">
+                            <div class="flex align-items-center">
+                                <span class="ml-2">{{revenu.libelle}}</span>
+                            </div>
+                        </ng-template>
+                    </p-multiSelect>
+                </div>
+            </div>
+
+            
+
+            <button pButton type="button" label="Enregistrer" (click)="saveMenage()" class="p-mt-3"></button>
+
+		</div>
+	</div>
+</div>

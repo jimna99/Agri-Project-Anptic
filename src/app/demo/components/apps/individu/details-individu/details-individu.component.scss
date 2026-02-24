@@ -1,0 +1,72 @@
+.propertyTitle {
+    display:block;
+        width: auto;
+        color: #060;
+       margin-left:20px;
+        font-weight: bold;
+        font-size:16px;
+        margin-right:30px;
+}
+.titleWrap{
+    display:inline-block;
+    margin-right: 20px;
+
+}
+
+.propertyValue {
+    display:block;
+    font-weight: bold;     
+   font-size:16px;
+}
+.valueWrap {
+    display:inline-block;
+}
+
+.image-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centre le contenu horizontalement */
+    justify-content: center; /* Centre le contenu verticalement si nécessaire */
+    width: 100%; /* S'assure que le conteneur prend toute la largeur */
+}
+
+.empreinte-image {
+    width: 100%;
+    height: auto; /* Maintient les proportions de l'image */
+    object-fit: cover; /* Redimensionne l'image pour qu'elle remplisse son conteneur */
+}
+
+.image-label {
+    margin-top: 10px; /* Ajoute un espace entre l'image et le texte */
+    text-align: center; /* Centre le texte sous l'image */
+}
+
+
+.image-container1 {
+    display: flex;
+    flex-direction: row; /* Aligne les images horizontalement */
+    justify-content: space-around; /* Espace égal entre les éléments */
+    align-items: center; /* Centre les éléments verticalement */
+    gap: 20px; /* Espacement entre les éléments */
+    padding: 10px; /* Un peu d'espace autour des éléments */
+    overflow-x: auto; /* Permet de défiler horizontalement si nécessaire */
+}
+
+.image-item1 {
+    display: flex;
+    flex-direction: column; /* Aligne l'image et le label en colonne */
+    align-items: center; /* Centre l'image et le label horizontalement */
+}
+
+.empreinte-image1 {
+    width: 80px; /* Taille des images */
+    height: auto; /* Maintient les proportions de l'image */
+    object-fit: cover; /* Remplir l'espace sans distorsion */
+    margin-bottom: 5px; /* Espacement entre l'image et le label */
+}
+
+.image-label1 {
+    text-align: center; /* Centre le texte sous l'image */
+    font-size: 12px; /* Taille de police ajustée pour les labels */
+    margin-top: 5px;
+}

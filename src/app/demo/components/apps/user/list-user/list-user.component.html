@@ -1,0 +1,192 @@
+<div class="card">
+    <p-toast></p-toast>
+    <p-table #dt [value]="users" [paginator]="true" [rows]="10" [showCurrentPageReport]="true" responsiveLayout="scroll"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [rowsPerPageOptions]="[10,25,50]"
+        [globalFilterFields]="['name','country.name','representative.name']">
+        <ng-template pTemplate="caption">
+            <div class="flex flex-wrap gap-2 align-items-center justify-content-between">
+                <span class="p-input-icon-left w-full sm:w-20rem flex-order-1 sm:flex-order-0">
+                    <i class="pi pi-search"></i>
+                    <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Global Search" class="w-full" />
+                </span>
+                <button (click)="showDialog()" pButton class="p-button-outlined w-full sm:w-auto flex-order-0 sm:flex-order-1" icon="pi pi-user-plus" label="Nouveau Utilisateur"></button>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th pSortableColumn="name" class="white-space-nowrap" style="width:25%">Nom <p-sortIcon field="name"></p-sortIcon></th>
+                <th pSortableColumn="country.name" class="white-space-nowrap" style="width:25%">Prénom (s) <p-sortIcon field="country.name"></p-sortIcon></th>
+                <th pSortableColumn="date" class="white-space-nowrap" style="width:25%">Email <p-sortIcon field="date"></p-sortIcon></th>
+                <th pSortableColumn="representative.name" class="white-space-nowrap" style="width:25%">Rôle <p-sortIcon field="representative.name"></p-sortIcon></th>
+                <th pSortableColumn="activity" class="white-space-nowrap" style="width:25%">Actions <p-sortIcon field="activity"></p-sortIcon></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-user>
+            <tr>
+                <td>{{user.firstName}}</td>
+                <td>
+                    <!--img src="assets/demo/images/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" class="w-2rem mr-2"-->
+                    <span class="image-text">{{user.lastName}}</span>
+                </td>
+                <td>{{user.email}}</td>
+                <td>
+                    <div class="inline-flex align-items-center">
+                        <!--img [alt]="user.representative.name" src="assets/demo/images/avatar/{{customer.representative.image}}" class="w-2rem mr-2" /-->
+                        <span>{{user.role}}</span>
+                    </div>
+                </td>
+                <td style="min-width: 11rem;">
+                    <div class="flex justify-content-end w-full px-0">
+                        
+                        <div >
+                            <button pButton pRipple icon="pi pi-eye" (click)="DetailUser(user)" class="mr-2 p-button-rounded"></button>
+                            <button pButton pRipple icon="pi pi-pencil" (click)="editUser(user)" class="mr-2 p-button-rounded p-button-success"></button>
+                            <button pButton pRipple icon="pi pi-trash" (click)="deleteUser(user)" class="p-button-rounded p-button-danger"></button>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+
+
+<p-dialog [(visible)]="display" [style]="{width: '450px'}" header="Ajout d'un nouvel Utilisateur" [modal]="true" class="p-fluid">
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="name">Nom</label>
+            <input type="text" pInputText id="lastName" [(ngModel)]="user.lastName" required autofocus [ngClass]="{'ng-invalid ng-dirty' : submitted && !user.lastName}"/>
+            <small class="ng-dirty ng-invalid" *ngIf="submitted && !user.lastName">Prénom est obligatoire.</small>
+        </div>
+        <div class="field">
+            <label for="description">Prénom (s)</label>
+            <input type="text" pInputText id="firstName" [(ngModel)]="user.firstName" required autofocus [ngClass]="{'ng-invalid ng-dirty' : submitted && !user.firstName}"/>
+            <small class="ng-dirty ng-invalid" *ngIf="submitted && !user.firstName">Prénom est obligatoire.</small>
+         </div>
+
+       
+
+         <div class="field">
+            <label for="email">Email</label>
+            <input type="email" pInputText id="email" [(ngModel)]="user.email" required 
+                   [ngClass]="{'ng-invalid ng-dirty' : submitted && !user.email}"/>
+            <small *ngIf="submitted && !user.email" class="p-error">L'email est obligatoire.</small>
+        </div>
+
+        <div class="field">
+            <label for="telephone">Téléphone</label>
+            <input type="text" pInputText id="telephone" [(ngModel)]="user.telephone" required 
+                   [ngClass]="{'ng-invalid ng-dirty' : submitted && !user.telephone}"/>
+            <small *ngIf="submitted && !user.telephone" class="p-error">Le numéro de téléphone est obligatoire.</small>
+        </div>
+
+        <div class="field">
+            <label for="password">Mot de passe</label>
+            <input type="password" pInputText id="password" [(ngModel)]="user.password" required 
+                   [ngClass]="{'ng-invalid ng-dirty' : submitted && !user.password}"/>
+            <small *ngIf="submitted && !user.password" class="p-error">Le mot de passe est obligatoire.</small>
+        </div>
+
+
+        <div class="field">
+            <label for="role">Rôle</label>
+            <select id="role" pInputText [(ngModel)]="user.role" required 
+                    [ngClass]="{'ng-invalid ng-dirty' : submitted && !user.role}">
+                <option value="" disabled selected>-- Sélectionnez un rôle --</option>
+                <option value="AGENT_RECENSEMENT">Agent de recensement</option>
+                <option value="ADMIN_SP_CONASUR">Administrateur </option>
+                
+            </select>
+            <small *ngIf="submitted && !user.role" class="p-error">Le rôle est obligatoire.</small>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+
+        <p-button
+            label="Enrégistrer"
+            [outlined]="true"
+            severity="success"
+            class="mx-5"
+            (onClick)="create()"
+            
+          />
+        <p-button
+            label="Annuler"
+            [outlined]="true"
+            severity="danger"
+            (onClick)="hideDialog()"
+            
+             />
+
+    </ng-template>
+
+   
+</p-dialog>
+
+
+<p-dialog [(visible)]="deleteUserDialog" header="Confirm" [modal]="true" [style]="{width:'450px'}">
+    <div class="flex align-items-center justify-content-center">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span *ngIf="user">Voulez-Vous Supprimer l'utilisateur <b>{{user.firstName}} {{user.lastName}}</b>?</span>
+    </div>
+    <ng-template pTemplate="footer">
+        <button pButton pRipple icon="pi pi-times" class="p-button-text" label="No" (click)="deleteUserDialog = false"></button>
+        <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Yes" (click)="confirmDelete()"></button>
+    </ng-template>
+</p-dialog>
+
+
+
+<p-dialog [(visible)]="displayUser" [style]="{width: '450px'}" header="Informations sur l'utilisateur" [modal]="true" class="p-fluid">
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="name">Nom</label>
+            <input type="text" pInputText id="lastName" [(ngModel)]="user.lastName" required autofocus  readonly/>
+              </div>
+        <div class="field">
+            <label for="description">Prénom (s)</label>
+            <input type="text" pInputText id="firstName" [(ngModel)]="user.firstName" required autofocus [ngClass]="{'ng-invalid ng-dirty' : submitted && !user.firstName}" readonly/>
+               </div>
+
+       
+
+         <div class="field">
+            <label for="email">Email</label>
+            <input type="email" pInputText id="email" [(ngModel)]="user.email" required readonly
+                   [ngClass]="{'ng-invalid ng-dirty' : submitted && !user.email}"/>
+             </div>
+
+        <div class="field">
+            <label for="telephone">Téléphone</label>
+            <input type="text" pInputText id="telephone" [(ngModel)]="user.telephone" required  readonly
+                   [ngClass]="{'ng-invalid ng-dirty' : submitted && !user.telephone}"/>
+             </div>
+
+       
+
+
+        <div class="field">
+            <label for="role">Rôle</label>
+            <input type="text" pInputText id="role" [(ngModel)]="user.role" required  readonly
+                   [ngClass]="{'ng-invalid ng-dirty' : submitted && !user.role}"/>
+            
+             </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+
+        
+        <p-button
+            label="Annuler"
+            [outlined]="true"
+            severity="danger"
+            (onClick)="Quitter()"
+            
+             />
+
+    </ng-template>
+
+   
+</p-dialog>

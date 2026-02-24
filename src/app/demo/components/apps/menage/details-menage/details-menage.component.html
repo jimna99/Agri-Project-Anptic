@@ -1,0 +1,822 @@
+
+<div id="layoutSidenav_content">
+    <main style="padding-right: 15px;padding-left: 15px;">
+        <h2 class="custom-title" >Détail des informations sur le menage {{ detailData.id }}</h2><br>
+
+        <p-toast />
+
+
+
+
+       <!-- <p-toolbar styleClass="mb-4 gap-2">
+            <ng-template pTemplate="left">
+                <button
+
+                pButton
+                pRipple
+                label="Affecter"
+                class="affecter"
+                (click)="Affecter(detailData)"
+                >
+            </button>
+            </ng-template>
+
+            <ng-template pTemplate="right">
+                <button *ngIf="detailData.status !== 'VALIDER'"
+                            pButton
+                            pRipple
+                            label="Valider"
+                            class="nouveau"
+                            (click)="onAccept()"
+                            >
+                        </button>
+
+
+
+                        <button
+                        *ngIf="detailData.status !== 'VALIDER'"
+                        pButton
+                        pRipple
+                        label="Rejeter"
+                        class="annuler"
+                        (click)="showDialog(detailData)"
+                        >
+                    </button>
+            </ng-template>
+        </p-toolbar> -->
+
+        <div class="card">
+            <!-- Titre de la carte -->
+            <h4 class="card-title">-- Informations générales --</h4>
+
+            <div class="input-container">
+                <!-- Champ 1 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Nom de la localité</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.nomLocalite ?? 'Néant'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+                <!-- Champ 2 -->
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Commune</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.communeId ? dataCommune.libelle : 'Néant'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <!-- Champ 3 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Relation avec l'hôte </label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.relationAvecHote ?? 'Néant'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label"> Nombre d'enfants scolarisés </label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.nbEnfantsScolarises ?? 'Néant'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+               
+                
+
+                
+
+                
+            </div> <br>
+
+            <div class="input-container">
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Nombre d'enfants non scolarisés </label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.nbEnfantsNonScolarises ?? 'Néant'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Periode de distribution</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.periodeDistributionAide"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <!-- Champ 1 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Type de latrine</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.typeLatrine"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+                <!-- Champ 2 -->
+                
+
+                <!-- Champ 3 -->
+                
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label"> Temps d'acces aux soins de santé </label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.tempsAccesSante"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                
+            </div> <br>
+
+
+            <div class="input-container">
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Type Habitat </label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.typeHabitat ?? 'Néant'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Statut Habitat</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.statutHabitat ?? 'Néant'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <!-- Champ 1 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Nombre de repas par jour</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.nbRepas ?? 'Néant'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+                <!-- Champ 2 -->
+                
+
+                <!-- Champ 3 -->
+                
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Accès à des soins de santé</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.accesSoinsSante ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+               
+
+                
+            </div> <br>
+
+
+            <div class="input-container">
+                <!-- Champ 1 -->
+                
+                <!-- Champ 2 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Accès à des soins de santé gratuit</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.accesSoinsSanteGratuit ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <!-- Champ 3 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Possession de bétail </label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.possessionBetail ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Possession de biens productifs</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.possessionBienProductif ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Présence de latrine</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.presenceLatrine ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                
+            </div> <br>
+
+
+            <div class="input-container">
+                <!-- Champ 1 -->
+                
+                <!-- Champ 2 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Présence de latrine Hygiénique</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.latrineHygienique ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <!-- Champ 3 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Présence de latrine sécurisée </label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.latrineSecurisee ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Possession de dispositif d'alerte</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.dispositifAlerte ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Bénéficiaire Aide</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.beneficiaireAide ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                
+            </div> <br>
+
+            <div class="input-container">
+                <!-- Champ 1 -->
+               
+                <!-- Champ 2 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Centre de santé fonctionnel</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.centreSanteFonctionnel ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <!-- Champ 3 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Ecole fonctionnelle </label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.ecoleFonctionnelle ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Expulsion forcée</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.expulsionForcee ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Centre de santé à proximité</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.proximiteCentreSante ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                
+            </div> <br>
+
+            <div class="input-container">
+                <!-- Champ 1 -->
+               
+                <!-- Champ 2 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Risque d'expulsion</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.risqueExpulsion ? 'Oui' : 'Non'"
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <div class="input-item"></div>
+                <div class="input-item"></div>
+                <div class="input-item"></div>
+
+                <!-- Champ 3 -->
+                
+
+                
+            </div> <br>
+
+
+
+
+            <h4 class="card-title">-- Besoins nécéssaires  primaires--</h4>
+            <!-- Conteneur pour les champs de saisie -->
+            <div class="input-container">
+                <!-- Champ 1 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Contraintes Abris</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.contrainteAbriId ? dataContrainte.libelle : 'Néant'"
+        
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <!-- Champ 2 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Moyens de Subsistence</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.moyenSubsistanceId ? dataMoyenSubsistance.libelle : 'Néant'"
+        
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <!-- Champ 3 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Source en eau</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.sourceEauId ? dataSourceEau.libelle : 'Néant'"
+        
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+            </div> <br>
+
+
+            <div class="input-container">
+                <!-- Champ 1 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Statut Terre</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.statutTerreId ? dataStatutTerre.libelle : 'Néant'"
+        
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <!-- Champ 2 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Type de Batiment</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.typeBatimentId ? dataTypeBatiment.libelle : 'Néant'"
+        
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+
+                <!-- Champ 3 -->
+                <div class="input-item">
+                    <label for="inputField1" class="custom-label">Type de construction</label>
+                    <input
+                        id="inputField1"
+                        type="text"
+                        pInputText
+                        [value]="detailData.typeConstructionId ? dataTypeConstruction.libelle : 'Néant'"
+        
+                        class="custom-input"
+                        readonly
+                    />
+                </div>
+            </div> <br>
+
+            
+            <h4 class="card-title">-- Besoins nécéssaires  secondaires--</h4>
+            
+
+            <div class="input-container">
+                <!-- Champ 1  -->
+                <div class="input-item">
+                    <label for="inputField3" class="custom-label">Besoins Urgents</label>
+                    <p-listbox 
+                    [options]="selectedBesoins && selectedBesoins.length > 0 ? selectedBesoins : [{ value: null, label: 'Néant' }]"  
+                    [(ngModel)]="selectedBesoins" 
+                    [filter]="true"
+                    [listStyle]="{ 'min-height': '100px','max-height': '100px', 'overflow': 'auto' }">
+                    </p-listbox>
+
+
+                    
+                  </div>
+
+                <!-- Champ 2 -->
+
+                <div class="input-item">
+                    <label for="inputField3" class="custom-label">Articles</label>
+                    <p-listbox 
+                    [options]="selectedArticles && selectedArticles.length > 0 ? selectedArticles : [{ value: null, label: 'Néant' }]"  
+                    [(ngModel)]="selectedArticles" 
+                    [filter]="true"
+                    [listStyle]="{ 'min-height': '100px','max-height': '100px', 'overflow': 'auto' }">
+                    </p-listbox>
+
+
+                    
+                  </div>
+
+
+                <!-- Champ 3 -->
+
+                <div class="input-item">
+                    <label for="inputField3" class="custom-label">Besoins pour accès ecole</label>
+                    <p-listbox 
+                    [options]="selectedBesoinsecoles && selectedBesoinsecoles.length > 0 ? selectedBesoinsecoles : [{ value: null, label: 'Néant' }]"  
+                    [(ngModel)]="selectedBesoins" 
+                    [filter]="true"
+                    [listStyle]="{ 'min-height': '100px','max-height': '100px', 'overflow': 'auto' }">
+                    </p-listbox>
+
+
+                    
+                  </div>
+
+            </div> <br>
+
+
+            <div class="input-container">
+                <!-- Champ 1  -->
+                <div class="input-item">
+                    <label for="inputField3" class="custom-label">Dificultés Accès Soins</label>
+                    <p-listbox 
+                    [options]="selecteddifficultesAccesSoin && selecteddifficultesAccesSoin.length > 0 ? selecteddifficultesAccesSoin : [{ value: null, label: 'Néant' }]"  
+                    [(ngModel)]="selecteddifficultesAccesSoin" 
+                    [filter]="true"
+                    [listStyle]="{ 'min-height': '100px','max-height': '100px', 'overflow': 'auto' }">
+                    </p-listbox>
+
+
+                    
+                  </div>
+
+                <!-- Champ 2 -->
+
+                <div class="input-item">
+                    <label for="inputField3" class="custom-label">Incidents sur enfants</label>
+                    <p-listbox 
+                    [options]="selectedincidentsEnfants && selectedincidentsEnfants.length > 0 ? selectedincidentsEnfants : [{ value: null, label: 'Néant' }]"  
+                    [(ngModel)]="selectedincidentsEnfants" 
+                    [filter]="true"
+                    [listStyle]="{ 'min-height': '100px','max-height': '100px', 'overflow': 'auto' }">
+                    </p-listbox>
+
+
+                    
+                  </div>
+
+
+                <!-- Champ 3 -->
+
+                <div class="input-item">
+                    <label for="inputField3" class="custom-label">Raisons non pratique agricole</label>
+                    <p-listbox 
+                    [options]="selectedraisonsNonPratiqueAgricole && selectedraisonsNonPratiqueAgricole.length > 0 ? selectedraisonsNonPratiqueAgricole : [{ value: null, label: 'Néant' }]"  
+                    [(ngModel)]="selectedraisonsNonPratiqueAgricole" 
+                    [filter]="true"
+                    [listStyle]="{ 'min-height': '100px','max-height': '100px', 'overflow': 'auto' }">
+                    </p-listbox>
+
+
+                    
+                  </div>
+
+            </div> <br>
+
+
+            <div class="input-container">
+                <!-- Champ 1  -->
+                <div class="input-item">
+                    <label for="inputField3" class="custom-label">Raison non scolarisation</label>
+                    <p-listbox 
+                    [options]="selectedraisonsNonScolarisation && selectedraisonsNonScolarisation.length > 0 ? selectedraisonsNonScolarisation : [{ value: null, label: 'Néant' }]"  
+                    [(ngModel)]="selectedraisonsNonScolarisation" 
+                    [filter]="true"
+                    [listStyle]="{ 'min-height': '100px','max-height': '100px', 'overflow': 'auto' }">
+                    </p-listbox>
+
+
+                    
+                  </div>
+
+                <!-- Champ 2 -->
+
+                <div class="input-item">
+                    <label for="inputField3" class="custom-label">Raisons Tension</label>
+                    <p-listbox 
+                    [options]="selectedraisonsTensions && selectedraisonsTensions.length > 0 ? selectedraisonsTensions : [{ value: null, label: 'Néant' }]"  
+                    [(ngModel)]="selectedraisonsTensions" 
+                    [filter]="true"
+                    [listStyle]="{ 'min-height': '100px','max-height': '100px', 'overflow': 'auto' }">
+                    </p-listbox>
+
+
+                    
+                  </div>
+
+
+                <!-- Champ 3 -->
+
+                <div class="input-item">
+                    <label for="inputField3" class="custom-label">Type Abri</label>
+                    <p-listbox 
+                    [options]="selectedtypesAbri && selectedtypesAbri.length > 0 ? selectedtypesAbri : [{ value: null, label: 'Néant' }]"  
+                    [(ngModel)]="selectedtypesAbri" 
+                    [filter]="true"
+                    [listStyle]="{ 'min-height': '100px','max-height': '100px', 'overflow': 'auto' }">
+                    </p-listbox>
+
+
+                    
+                  </div>
+
+            </div> <br>
+
+
+            <div class="input-container">
+                <!-- Champ 1  -->
+                <div class="input-item">
+                    <label for="inputField3" class="custom-label">Source de revenus</label>
+                    <p-listbox 
+                    [options]="selectedtsourceRevenu && selectedtsourceRevenu.length > 0 ? selectedtsourceRevenu : [{ value: null, label: 'Néant' }]"  
+                    [(ngModel)]="selectedtsourceRevenu" 
+                    [filter]="true"
+                    [listStyle]="{ 'min-height': '100px','max-height': '100px', 'overflow': 'auto' }">
+                    </p-listbox>
+
+
+                    
+                  </div>
+
+                  <div class="input-item"></div>
+                  <div class="input-item"></div>
+
+                <!-- Champ 2 -->
+
+               
+
+                <!-- Champ 3 -->
+
+                
+            </div> <br>
+
+
+
+            <h4 class="card-title">-- Ménages liés --</h4>
+
+
+
+            <div class="grid">
+                <div class="col-12">
+                    <div class="card px-6 py-6">
+                        <p-toast></p-toast>
+                        <p-toolbar styleClass="mb-4">
+                            <ng-template pTemplate="left">
+                                <div class="my-2">
+                                    <!--button pButton pRipple label="Ajouter type batiment" (click)="openNew()" icon="pi pi-plus" class="p-button-success mr-2"></button-->
+                                </div>
+                            </ng-template>
+            
+                            <ng-template pTemplate="right">
+                                <!--p-fileUpload mode="basic" accept="image/*" [maxFileSize]="1000000" label="Import" chooseLabel="Import" class="mr-2 inline-block"></p-fileUpload>
+                                <button pButton pRipple label="Export" icon="pi pi-upload" class="p-button-help" (click)="dt.exportCSV()"></button-->
+                            </ng-template>
+                        </p-toolbar>
+            
+                        <p-table #dt [value]="menageLiesList" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['nomLocalite', 'communeId']" [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Affichage de {first} à {last} des {totalRecords} entrées  "  selectionMode="multiple" [rowHover]="true" dataKey="id">
+                            <ng-template pTemplate="caption">
+                                <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                                    <h5 class="m-0">Liste des menages</h5>
+                                    <span class="block mt-2 md:mt-0 p-input-icon-left">
+                                        <i class="pi pi-search"></i>
+                                        <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Rechercher..."  class="w-full sm:w-auto"/>
+                                    </span>
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <!--th style="width: 3rem">
+                                        <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                                    </th-->
+                                    <th pSortableColumn="name" >Localité </th>
+                                    <th pSortableColumn="name" >Commune </th>
+                                    <th pSortableColumn="name" >Type construction </th>
+                                    <th pSortableColumn="name" >Type batiment </th>
+                                    <th pSortableColumn="name" >Statut Terre </th>
+            
+                                    <!--th >Commune </th-->
+                                    <th style="width: 100px;">Actions</th>
+            
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-menage>
+                                <tr>
+                                    <!--td>
+                                        <p-tableCheckbox [value]="product"></p-tableCheckbox>
+                                    </td-->
+                                    <td style="width:20%; min-width:10rem;">
+                                        {{menage.nomLocalite}}
+                                    </td>
+
+                                    <td style="width:20%; min-width:10rem;">
+                                        {{ getLibelle(menage.communeId, communes) }}
+                                    </td>
+                                    <td style="width:20%; min-width:10rem;">
+                                        {{ getLibelle(menage.typeConstructionId, typesConstruction) }}
+                                    </td>
+                                    <td style="width:14%; min-width:10rem;">
+                                        {{ getLibelle(menage.typeBatimentId, typesBatiment) }}
+                                    </td>
+                                    <td style="width:14%; min-width:10rem;">
+                                        {{ getLibelle(menage.statutTerreId, stautTerre) }}
+                                    </td>
+                                   
+                                   
+                                    <!--td style="width:14%; min-width:10rem;">
+                                        {{province.commune}}
+            
+                                    </td-->
+                                    
+                                    <td>
+                                        <div class="flex">
+            
+                                            <button pButton pRipple icon="pi pi-eye"   class="mr-2 p-button-rounded"></button>
+            
+                                            <button pButton pRipple icon="pi pi-pencil"   class="p-button-rounded p-button-success mr-2"></button>                           
+                                            <button pButton pRipple icon="pi pi-trash"  class="p-button-rounded p-button-danger" ></button>
+            
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div>
+            
+                  
+                </div>
+            </div>
+            
+            
+
+
+        </div>
+
+
+
+    </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
